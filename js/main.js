@@ -52,7 +52,7 @@ initUI({
 });
 
 // iPhone sesi ancak ilk dokunuşta açar
-for (const ev of ['pointerdown', 'touchend', 'keydown']) addEventListener(ev, snd.unlock, true);
+for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) addEventListener(ev, snd.unlock, true);
 
 /* dokunma: sürükle = çevir, iki parmak / tekerlek = yakınlaş */
 const pts = new Map(); let vx = 0, vy = 0, zoom = 1, idle = 0, dist = 4;
@@ -127,7 +127,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 /* ayarlarda sürüm numarasını göster (sw.js ile aynı tutulur) */
-$('ver').textContent = 'v3';
+$('ver').textContent = 'v4';
 
 /* başlat */
 function start(data) {

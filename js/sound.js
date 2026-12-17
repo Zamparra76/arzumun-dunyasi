@@ -5,12 +5,28 @@ let ctx = null, master = null, bus = null, on = true, nextTwinkle = 8;
 // Do majör pentatonik: hangi sırayla basılırsa basılsın kulağa hoş gelir
 const P = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
 
+// iPhone notları:
+// - Telefon sessizdeyken Web Audio susturulur; 'playback' oturumu bunu aşar (iOS 17+).
+//   İstenmezse Ayarlar > Ses kapatılır.
+// - Uygulama arka plana gidip dönünce bağlam 'interrupted' olur; her dokunuşta yeniden uyandırılır.
+// - Bağlamın gerçekten açılması için dokunuş içinde sessiz, minik bir ses çalınması gerekir.
+function wake() {
+  if (!ctx) return;
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  try {
+    const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
+    s.buffer = b; s.connect(ctx.destination); s.start(0);
+  } catch (e) {}
+}
+
 export function unlock() {
-  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (ctx) { wake(); return; }
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   try {
     ctx = new AC();
+    wake();
     master = ctx.createGain(); master.gain.value = on ? .55 : 0; master.connect(ctx.destination);
     bus = ctx.createGain(); bus.connect(master);
     // hafif yankı: uzayda çınlıyormuş gibi
@@ -21,7 +37,12 @@ export function unlock() {
 }
 
 export function setOn(v) { on = v; if (master) master.gain.setTargetAtTime(v ? .55 : 0, ctx.currentTime, .05); }
-const ready = () => ctx && on && ctx.state === 'running';
+// Bağlam henüz uyanmadıysa yine de çal: notalar uyanınca duyulur (ilk dokunuş sessiz kalmasın)
+const ready = () => {
+  if (!ctx || !on || ctx.state === 'closed') return false;
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  return true;
+};
 
 // Çan benzeri tek nota: temel ton + parlak bir üst ton
 function bell(freq, t, dur = .8, vol = .2, type = 'triangle') {
@@ -55,7 +76,7 @@ export function chime() { if (!ready()) return; const t = ctx.currentTime; bell(
 
 // Ortam: arada bir, uzaktan bir yıldız çınlaması (çok kısık)
 export function ambient(dt) {
-  if (!ready()) return;
+  if (!ctx || !on || ctx.state !== 'running') return;
   nextTwinkle -= dt;
   if (nextTwinkle > 0) return;
   nextTwinkle = 7 + Math.random() * 9;
