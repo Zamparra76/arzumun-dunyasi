@@ -27,10 +27,13 @@ export function initUI(handlers) {
     closeColl(); h.show(STAGES[+b.dataset.i]);
   });
   $('soundBtn').onclick = () => h.sound();
+  $('setBtn').onclick = () => { $('settings').hidden = false; $('setClose').focus(); };
+  $('setClose').onclick = () => { $('settings').hidden = true; };
+  $('settings').addEventListener('click', e => { if (e.target.id === 'settings') $('settings').hidden = true; });
   $('hadisBtn').onclick = openHadis;
   $('hClose').onclick = closeHadis;
   $('hadis').addEventListener('click', e => { if (e.target.id === 'hadis') closeHadis(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { closeColl(); closeHadis(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeColl(); closeHadis(); $('settings').hidden = true; } });
 }
 
 /* günün hadisi: 40 günlük döngü, gün ilerledikçe sıradaki kart */
@@ -50,7 +53,6 @@ export function render() {
   $('sub').textContent = `${currentDay()}. gün · ${tot} nur`;
   $('hadisBtn').classList.toggle('new', S.readHadis !== currentDay());
   $('soundBtn').setAttribute('aria-pressed', String(S.sound));
-  $('soundBtn').setAttribute('aria-label', S.sound ? 'Sesi kapat' : 'Sesi aç');
   const { next, prev } = nextUp(tot);
   $('nextName').textContent = 'Sıradaki sürpriz';
   $('nextLeft').textContent = (next.n - tot) + ' nur kaldı';

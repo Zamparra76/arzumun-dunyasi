@@ -1,6 +1,6 @@
 // Servis çalışanı: uygulamayı telefona kaydeder, internet olmadan da açılır.
 // Yeni bir sürüm yayınlandığında VERSION'ı artır; telefon bir sonraki açılışta günceller.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'arzumun-dunyasi-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'vendor/three.min.js',

@@ -24,7 +24,7 @@
 <header>
   <div><h1>Arzum'un Dünyası</h1><p id="sub">1. gün · 0 nur</p></div>
   <div class="top">
-    <button class="pill icon" id="soundBtn" aria-pressed="true" aria-label="Ses"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="pill icon" id="setBtn" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="pill count" id="collBtn" aria-label="Koleksiyon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f7b733" d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/></svg><span id="collN">0</span></button>
   </div>
 </header>
@@ -34,25 +34,6 @@
   <div class="bar"><i id="barI"></i></div>
   <div id="vakit"></div>
   <div class="row"><p id="today">Bugün 0/5 vakit</p><button class="pill soft" id="hadisBtn">Günün hadisi</button></div>
-  <details>
-    <summary>Yedekleme</summary>
-    <p class="note">Kayıtların bu telefonda duruyor. Arada bir yedek al; telefon değişirse yedekten geri yüklersin.</p>
-    <div class="tools">
-      <button class="pill" id="bSave">Yedek al</button>
-      <label class="pill file">Yedekten yükle<input type="file" id="bFile" accept=".json,application/json,text/plain"></label>
-      <button class="pill" id="bPaste">Panodan yükle</button>
-    </div>
-    <p class="note" id="bMsg" role="status"></p>
-  </details>
-  <details id="testTools" hidden>
-    <summary>Deneme araçları</summary>
-    <div class="tools">
-      <button class="pill" id="add1">+1 gün</button>
-      <button class="pill" id="add5">+5 gün</button>
-      <button class="pill" id="add20">+20 gün</button>
-      <button class="pill" id="reset">Sıfırla</button>
-    </div>
-  </details>
 </section>
 <div id="coll" class="overlay" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="collH">
@@ -61,6 +42,36 @@
     <div class="grid" id="grid"></div>
     <p id="bonusLine"></p>
     <button class="pill close" id="collClose">Kapat</button>
+  </div>
+</div>
+<div id="settings" class="overlay" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sH">
+    <h2 id="sH">Ayarlar</h2>
+    <section class="set">
+      <h3>Ses</h3>
+      <div class="line"><span>Sesler</span><button class="switch" id="soundBtn" aria-pressed="true" aria-label="Sesler"><i></i></button></div>
+    </section>
+    <section class="set">
+      <h3>Yedekleme</h3>
+      <p class="note">Kayıtların sadece bu telefonda duruyor. Arada bir yedek al; telefon değişirse yedekten geri yüklersin.</p>
+      <div class="tools">
+        <button class="pill" id="bSave">Yedek al</button>
+        <label class="pill file">Yedekten yükle<input type="file" id="bFile" accept=".json,application/json,text/plain"></label>
+        <button class="pill" id="bPaste">Panodan yükle</button>
+      </div>
+      <p class="note" id="bMsg" role="status"></p>
+    </section>
+    <section class="set" id="testTools" hidden>
+      <h3>Deneme araçları</h3>
+      <div class="tools">
+        <button class="pill" id="add1">+1 gün</button>
+        <button class="pill" id="add5">+5 gün</button>
+        <button class="pill" id="add20">+20 gün</button>
+        <button class="pill" id="reset">Sıfırla</button>
+      </div>
+    </section>
+    <p class="ver">Sürüm <span id="ver"></span></p>
+    <button class="pill close" id="setClose">Kapat</button>
   </div>
 </div>
 <div id="hadis" class="overlay" hidden>

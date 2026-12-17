@@ -20,8 +20,15 @@ h1{overflow:hidden;text-overflow:ellipsis}
 .pill.count svg{width:20px;height:20px}
 .pill.icon{width:44px;padding:0;display:grid;place-items:center}
 .pill.icon svg{width:22px;height:22px}
-.pill.icon .off,.pill.icon[aria-pressed=false] .on{display:none}
-.pill.icon[aria-pressed=false] .off{display:block}
+.set{border-top:1px solid #eee6f6;padding:14px 0 6px}
+.set h3{margin:0 0 8px;font-size:17px;font-weight:900}
+.set .note{color:var(--soft)}
+.line{display:flex;justify-content:space-between;align-items:center;font-weight:800;min-height:44px}
+.switch{width:56px;height:32px;border-radius:99px;border:0;background:#ddd3e9;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(20,10,50,.25);transition:transform .2s}
+.switch[aria-pressed=true]{background:linear-gradient(90deg,var(--rose),var(--gold))}
+.switch[aria-pressed=true] i{transform:translateX(24px)}
+.ver{margin:10px 0 0;color:var(--soft);font-size:13px;font-weight:700;text-align:center}
 .pill{white-space:nowrap;background:var(--card);border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;color:var(--ink);min-height:44px;cursor:pointer;box-shadow:0 4px 14px rgba(20,10,50,.25)}
 #sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);padding:18px 18px max(16px,env(safe-area-inset-bottom));background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px 26px 0 0;box-shadow:0 -6px 30px rgba(20,10,50,.3)}
 @media(min-width:700px){#sheet{bottom:20px;border-radius:26px}}
@@ -41,8 +48,6 @@ h1{overflow:hidden;text-overflow:ellipsis}
 #today{color:var(--soft);font-weight:800;margin:0;font-size:14px}
 .pill.soft{background:#f3ecfa;box-shadow:none;font-size:14px;position:relative}
 .pill.soft.new::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--rose)}
-details{margin-top:6px;font-size:14px;color:var(--soft)}
-summary{cursor:pointer;font-weight:800;padding:8px 0;min-height:44px;display:flex;align-items:center}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 .note{margin:2px 0 10px;font-weight:700;line-height:1.4}
 #bMsg{margin:10px 0 0;color:var(--ink)}
