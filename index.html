@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arzum'un Dünyası</title>
+<meta name="claude:search" content="Namaz takibi için tatlı bir mini oyun: her kılınan vakit, uzayda süzülen low-poly 3D minik bir gezegeni büyütür. Beş vakit düğmesine dokunulur; gezegende çimen, vaha, orman, göl, dağ ve kar biyomları ile tavşan, geyik, ördek, tilki ve penguen gibi hayvanlar açılır, sonra küçük sürprizler gelmeye devam eder. Yıldızlı pastel bir uzayda parmakla çevrilen sevimli bir gezegen; alışkanlık takibi ve ilerleme bahçesi.">
+<meta name="theme-color" content="#1a1640">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arzum'un">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Gezegen, parmakla çevrilebilir"></canvas>
+<p id="loading">Gezegen hazırlanıyor…</p>
+<header>
+  <div><h1>Arzum'un Dünyası</h1><p id="sub">1. gün · 0 nur</p></div>
+  <div class="top">
+    <button class="pill icon" id="soundBtn" aria-pressed="true" aria-label="Ses"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="pill count" id="collBtn" aria-label="Koleksiyon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f7b733" d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/></svg><span id="collN">0</span></button>
+  </div>
+</header>
+<div id="toast" role="status" aria-live="polite"><small>Yeni açıldı</small><strong id="tName"></strong><p id="tMsg"></p></div>
+<section id="sheet">
+  <div class="next"><span id="nextName">Sıradaki</span><span id="nextLeft"></span></div>
+  <div class="bar"><i id="barI"></i></div>
+  <div id="vakit"></div>
+  <div class="row"><p id="today">Bugün 0/5 vakit</p><button class="pill soft" id="hadisBtn">Günün hadisi</button></div>
+  <details>
+    <summary>Yedekleme</summary>
+    <p class="note">Kayıtların bu telefonda duruyor. Arada bir yedek al; telefon değişirse yedekten geri yüklersin.</p>
+    <div class="tools">
+      <button class="pill" id="bSave">Yedek al</button>
+      <label class="pill file">Yedekten yükle<input type="file" id="bFile" accept=".json,application/json,text/plain"></label>
+      <button class="pill" id="bPaste">Panodan yükle</button>
+    </div>
+    <p class="note" id="bMsg" role="status"></p>
+  </details>
+  <details id="testTools" hidden>
+    <summary>Deneme araçları</summary>
+    <div class="tools">
+      <button class="pill" id="add1">+1 gün</button>
+      <button class="pill" id="add5">+5 gün</button>
+      <button class="pill" id="add20">+20 gün</button>
+      <button class="pill" id="reset">Sıfırla</button>
+    </div>
+  </details>
+</section>
+<div id="coll" class="overlay" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="collH">
+    <h2 id="collH">Koleksiyon</h2>
+    <p>Açılan bir şeye dokun, gezegen onu sana göstersin.</p>
+    <div class="grid" id="grid"></div>
+    <p id="bonusLine"></p>
+    <button class="pill close" id="collClose">Kapat</button>
+  </div>
+</div>
+<div id="hadis" class="overlay" hidden>
+  <div class="panel hadis" role="dialog" aria-modal="true" aria-labelledby="hH">
+    <small id="hDay"></small>
+    <h2 id="hH">Günün hadisi</h2>
+    <blockquote id="hText"></blockquote>
+    <p id="hSrc"></p>
+    <button class="pill close" id="hClose">Amin, kapat</button>
+  </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script>if(!window.THREE)document.getElementById('loading').textContent='3D kütüphanesi yüklenemedi. Uygulamayı kapatıp yeniden aç.';</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
