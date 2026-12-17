@@ -1,0 +1,57 @@
+# Her gün çalışır; başlangıçtan bu yana 38'in katı kadar gün geçtiyse bir "güncelleme vakti"
+# issue'su açar ve Zamparra76'ya atar. GitHub bunu hesabın e-posta adresine mail olarak gönderir.
+name: Güncelleme hatırlatıcısı
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # her gün 06:00 UTC = 09:00 Türkiye
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: 'Şimdi deneme maili gönder'
+        type: boolean
+        default: false
+
+permissions:
+  issues: write
+
+jobs:
+  hatirlat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 38 gün doldu mu?
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASLANGIC: '2026-12-17'
+          ARALIK: '38'
+          DENEME: ${{ inputs.deneme }}
+        run: |
+          gun=$(( ( $(date -u +%s) - $(date -u -d "$BASLANGIC" +%s) ) / 86400 ))
+          if [ "$DENEME" != "true" ] && { [ "$gun" -le 0 ] || [ $(( gun % ARALIK )) -ne 0 ]; }; then
+            echo "Bugün başlangıçtan beri $gun. gün; hatırlatma günü değil."
+            exit 0
+          fi
+          paket=$(( gun / ARALIK + 1 ))
+          sonraki=$(date -u -d "+$ARALIK days" +%d.%m.%Y)
+          baslik="Güncelleme vakti: ${paket}. paket"
+          [ "$DENEME" = "true" ] && baslik="[Deneme] $baslik"
+
+          cat > govde.md <<EOF
+          Arzum'un Dünyası'nda ${gun}. gün. Yeni güncelleme vakti geldi.
+
+          **Yapılacaklar**
+          - [ ] Masaüstündeki *Arzum'un Dünyası\\arzumun-dunyasi* klasöründe Claude ile yeni bir oturum aç
+          - [ ] Arzum'a sor: neyi sevdi, neyi zor buldu, ne görmek ister?
+          - [ ] İyileştirmeler: hatalar, küçük rötuşlar
+          - [ ] Yeni paket: yeni biyom, hayvanlar ve sürprizler (fikirler: deniz kıyısı, kiraz bahçesi, ateş böcekleri, mevsimler)
+          - [ ] Pakete uygun yeni sesler
+          - [ ] \`sw.js\` ve \`js/main.js\` içindeki sürüm numarasını artır
+          - [ ] Arzum'a Ayarlar'dan yedek almasını hatırlat
+
+          Canlı adres: https://zamparra76.github.io/arzumun-dunyasi/
+          Bir sonraki hatırlatma: ${sonraki}
+          EOF
+
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$baslik" --body-file govde.md --assignee Zamparra76)
+          echo "Açıldı: $url"
+          if [ "$DENEME" = "true" ]; then gh issue close "$url" --comment "Deneme maili, kapatıldı."; fi

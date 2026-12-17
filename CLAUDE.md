@@ -26,5 +26,7 @@ Sonra http://127.0.0.1:8080/#deneme (deneme araçları Ayarlar içinde görünü
 
 ## Plan
 
-- 40 günde bir yeni içerik paketi (fikirler: deniz kıyısı, kiraz bahçesi, ateş böcekleri, mevsimler, yeni bir küçük ada/ay).
+- 38 günde bir güncelleme: hem iyileştirmeler hem yeni içerik paketi (fikirler: deniz kıyısı, kiraz bahçesi, ateş böcekleri, mevsimler, yeni bir küçük ada/ay).
 - Paketlerle birlikte yeni sesler.
+- Hatırlatma: `.github/workflows/guncelleme-hatirlatici.yml` her gün çalışır; 2026-12-17'den itibaren 38'in katı olan günlerde "Güncelleme vakti" issue'su açıp Zamparra76'ya atar (GitHub mail gönderir). Bir güncelleme oturumu bu issue'yu kapatarak biter.
+- GitHub, 60 gün hiç commit olmayan herkese açık depolarda zamanlanmış görevleri durdurur. Düzenli güncellemeler bunu önler; durursa depoda Actions sekmesinden yeniden etkinleştir.
