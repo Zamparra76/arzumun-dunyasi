@@ -40,7 +40,7 @@ const activeW = () => visit ?? worldAt(st.total());
 function setVisit(w) { visit = w === worldAt(st.total()) ? null : w; cancelFocus(); }
 
 function commit(announce) {
-  setW2(st.ensureW2());
+  setW2(st.ensureW2()); st.ensureH2();
   st.save();
   const fresh = sync(st.total());
   if (announce && fresh) {
@@ -187,7 +187,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 /* ayarlarda sürüm numarasını göster (sw.js ile aynı tutulur) */
-$('ver').textContent = 'v5';
+$('ver').textContent = 'v6';
 
 /* başlat */
 function start(data) {
@@ -195,7 +195,7 @@ function start(data) {
   snd.setOn(st.S.sound);
   PL[0].pg.quaternion.setFromUnitVectors(C.oasis, VIEW);
   PL[1].pg.quaternion.setFromUnitVectors(C2.meadow, VIEW);
-  setW2(st.ensureW2()); st.save();
+  setW2(st.ensureW2()); st.ensureH2(); st.save();
   sync(st.total()); PL.forEach(P => P.snap()); finishPops();
   render(); resize();
   camera.position.set(0, 0, dist * zoom); camera.lookAt(0, 0, 0); camera.updateMatrixWorld(); layout(-1);

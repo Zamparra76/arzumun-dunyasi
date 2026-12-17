@@ -27,7 +27,7 @@ Sonra http://127.0.0.1:8080/#deneme (deneme araçları Ayarlar içinde görünü
 - "Sıradaki" ne açılacağı gösterilmez; her şey sürprizdir.
 - Seri = 5/5 kılınan art arda günler; bugün bitmediyse seri dünden sayılır. Takvimden geçmiş günler düzenlenebilir.
 - Sesler `js/sound.js` içinde Web Audio ile üretilir; ses dosyası ve müzik kullanılmaz.
-- Hadisler `js/hadis.js` içinde, anlamı korunarak sadeleştirilmiş; kaynak olarak sadece eser adı yazılır.
+- Hadisler `js/hadis.js` içinde, anlamı korunarak sadeleştirilmiş; kaynak olarak sadece eser adı yazılır. `HADIS` 1. gezegen, `HADIS2` Kiraz Gezegeni serisi; ikincisi Kiraz Gezegeni'ne geçilen günden (`S.h2`) itibaren sayılır. Yeni gezegen gelirse yeni bir 40'lık seri eklenir, öncekilerle tekrar etmemeli.
 
 ## Plan
 

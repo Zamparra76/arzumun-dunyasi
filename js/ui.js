@@ -1,7 +1,7 @@
 // Ekrandaki düğmeler, ilerleme çubuğu, bildirim kartı ve koleksiyon.
 import { VAKIT, S, total, today, currentDay, markHadisRead, save } from './state.js';
 import { WORLDS, events, nextUp, bonusCounts, worldStages, transitDone, getW2 } from './worlds.js';
-import { HADIS } from './hadis.js';
+import { HADIS, HADIS2 } from './hadis.js';
 import * as snd from './sound.js';
 import { streak } from './state.js';
 import { drawCalendar } from './calendar.js';
@@ -39,10 +39,12 @@ export function initUI(handlers) {
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeColl(); closeHadis(); $('settings').hidden = true; } });
 }
 
-/* günün hadisi: 40 günlük döngü, gün ilerledikçe sıradaki kart */
+/* günün hadisi: 40 günlük döngü, gün ilerledikçe sıradaki kart.
+   Kiraz Gezegeni'ne geçilen günden itibaren ikinci seri (HADIS2) başlar. */
 function openHadis() {
-  const day = currentDay(), i = (day - 1) % HADIS.length, h = HADIS[i];
-  $('hDay').textContent = `${day}. gün · ${i + 1}/${HADIS.length}`;
+  const day = currentDay(), second = S.h2 && total() >= getW2(), set = second ? HADIS2 : HADIS;
+  const i = second ? Math.max(0, day - S.h2) % set.length : (day - 1) % set.length, h = set[i];
+  $('hDay').textContent = `${day}. gün · ${i + 1}/${set.length}`;
   $('hText').textContent = h.t;
   $('hSrc').textContent = h.s;
   markHadisRead(day); save(); render();
