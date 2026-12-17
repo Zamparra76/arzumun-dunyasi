@@ -7,6 +7,7 @@ Her kılınan vakitle büyüyen, uzayda süzülen minik bir low-poly gezegen. iP
 - Her vakit 1 **nur** eder. Belirli nurlarda gezegende yeni şeyler açılır (vaha, orman, göl, dağlar, hayvanlar…).
 - 200 nur (5 vakitle 40 gün) sonunda gökkuşağı çıkar. Sonrasında her 15 nurda bir küçük sürpriz eklenmeye devam eder.
 - Her gün bir hadis kartı açılır (40 günlük döngü).
+- Üstteki seri rozetine dokununca **takvim** açılır: her gün kılınan vakit kadar dolan halkalar, 5/5 günlere yıldız, seri ve en uzun seri. Geçmiş günler takvimden düzenlenebilir.
 - Kayıtlar sadece telefonda durur. **Ayarlar → Yedekleme** bölümünden yedek alınıp geri yüklenebilir. Sesler de Ayarlar'dan açılıp kapanır.
 - Adresin sonuna `#deneme` eklenirse Ayarlar'da günleri ileri saran deneme araçları görünür.
 
@@ -20,7 +21,8 @@ Her kılınan vakitle büyüyen, uzayda süzülen minik bir low-poly gezegen. iP
 | `js/hadis.js` | 40 günlük hadis kartları |
 | `js/sound.js` | Kodla üretilen sesler |
 | `js/space.js` | Uzay arka planı |
-| `js/state.js`, `js/backup.js` | Kayıtlar ve yedekleme |
+| `js/state.js`, `js/backup.js` | Kayıtlar, seri ve yedekleme |
+| `js/calendar.js` | Takvim |
 | `js/ui.js`, `js/main.js` | Ekran ve ana döngü |
 | `sw.js` | İnternetsiz çalışma |
 

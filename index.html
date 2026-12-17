@@ -22,7 +22,7 @@
 <canvas id="c" aria-label="Gezegen, parmakla çevrilebilir"></canvas>
 <p id="loading">Gezegen hazırlanıyor…</p>
 <header>
-  <div><h1>Arzum'un Dünyası</h1><p id="sub">1. gün · 0 nur</p></div>
+  <div><h1>Arzum'un Dünyası</h1><div class="subrow"><p id="sub">1. gün · 0 nur</p><button class="chip" id="calBtn" aria-label="Takvim ve seri"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><path fill="url(#fl)" d="M12 2.5c.9 3.6 5.3 5.4 5.3 10.2a5.3 5.3 0 0 1-10.6 0c0-2.6 1.4-3.9 2.2-5.4.5 1.6 1.4 2.3 2.1 2.4-.2-2.9-.6-5 1-7.2z"/></svg><span id="streakT">Takvim</span></button></div></div>
   <div class="top">
     <button class="pill icon" id="setBtn" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="pill count" id="collBtn" aria-label="Koleksiyon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f7b733" d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/></svg><span id="collN">0</span></button>
@@ -42,6 +42,21 @@
     <div class="grid" id="grid"></div>
     <p id="bonusLine"></p>
     <button class="pill close" id="collClose">Kapat</button>
+  </div>
+</div>
+<div id="cal" class="overlay" hidden>
+  <div class="panel cal" role="dialog" aria-modal="true" aria-labelledby="calH">
+    <h2 id="calH">Takvim</h2>
+    <div class="stats">
+      <div class="stat hot"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="fl2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><path fill="url(#fl2)" d="M12 2.5c.9 3.6 5.3 5.4 5.3 10.2a5.3 5.3 0 0 1-10.6 0c0-2.6 1.4-3.9 2.2-5.4.5 1.6 1.4 2.3 2.1 2.4-.2-2.9-.6-5 1-7.2z"/></svg><strong id="cStreak">0</strong><span>gün seri</span></div>
+      <div class="stat"><strong id="cBest">0</strong><span>en uzun seri</span></div>
+      <div class="stat"><strong id="cDays">0</strong><span>toplam gün</span></div>
+    </div>
+    <div class="month"><button class="pill icon" id="calPrev" aria-label="Önceki ay">‹</button><strong id="cMonth"></strong><button class="pill icon" id="calNext" aria-label="Sonraki ay">›</button></div>
+    <div class="cgrid" id="cGrid"></div>
+    <p class="hint">Halka o gün kılınan vakit kadar dolar; 5 vakit tamamsa yıldız çıkar. Geçmiş bir güne dokunup unuttuğun vakitleri işaretleyebilirsin.</p>
+    <div id="cEdit" hidden><p id="cEditT"></p><div class="mvs" id="cEditV"></div></div>
+    <button class="pill close" id="calClose">Kapat</button>
   </div>
 </div>
 <div id="settings" class="overlay" hidden>

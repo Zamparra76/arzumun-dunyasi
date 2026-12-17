@@ -21,6 +21,7 @@ Sonra http://127.0.0.1:8080/#deneme (deneme araçları Ayarlar içinde görünü
 - Kayıt biçimi (`state.js`, localStorage anahtarı `minik-gezegen.v1`) değişmemeli; değişirse eski kayıtları dönüştür. Yedek dosyaları da bu biçimdedir.
 - Yeni içerik `js/stages.js` içine eklenir. Mevcut aşamaların `n` eşiklerini değiştirme, sonuna yeni eşiklerle ekle (açılmış şeyler kaybolmasın).
 - "Sıradaki" ne açılacağı gösterilmez; her şey sürprizdir.
+- Seri = 5/5 kılınan art arda günler; bugün bitmediyse seri dünden sayılır. Takvimden geçmiş günler düzenlenebilir.
 - Sesler `js/sound.js` içinde Web Audio ile üretilir; ses dosyası ve müzik kullanılmaz.
 - Hadisler `js/hadis.js` içinde, anlamı korunarak sadeleştirilmiş; kaynak olarak sadece eser adı yazılır.
 

@@ -1,12 +1,12 @@
 // Servis çalışanı: uygulamayı telefona kaydeder, internet olmadan da açılır.
 // Yeni bir sürüm yayınlandığında VERSION'ı artır; telefon bir sonraki açılışta günceller.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'arzumun-dunyasi-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'vendor/three.min.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'js/main.js', 'js/util.js', 'js/state.js', 'js/planet.js', 'js/place.js', 'js/models.js',
-  'js/stages.js', 'js/game.js', 'js/space.js', 'js/ui.js', 'js/hadis.js', 'js/sound.js', 'js/backup.js',
+  'js/stages.js', 'js/game.js', 'js/space.js', 'js/ui.js', 'js/hadis.js', 'js/sound.js', 'js/backup.js', 'js/calendar.js',
 ];
 
 self.addEventListener('install', e => {

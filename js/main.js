@@ -8,6 +8,7 @@ import * as st from './state.js';
 import { initUI, render, toast } from './ui.js';
 import * as snd from './sound.js';
 import { initBackup } from './backup.js';
+import { initCalendar } from './calendar.js';
 
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,12 +37,14 @@ function commit(announce) {
   if (announce && fresh) { toast(fresh); snd.unlocked(); if (fresh.at) { focusOn(fresh.at); burst(fresh.at); } }
   render();
 }
+function toggleDay(key, k) {
+  const was = st.dayOf(key)[k]; st.toggleDay(key, k);
+  if (was) snd.untick(); else { snd.tick(k); if (st.dayOf(key).every(Boolean)) snd.dayDone(); }
+  commit(true);
+}
+initCalendar({ toggleDay });
 initUI({
-  toggle: k => {
-    const was = st.today()[k]; st.toggle(k);
-    if (was) snd.untick(); else { snd.tick(k); if (st.today().every(Boolean)) snd.dayDone(); }
-    commit(true);
-  },
+  toggle: k => toggleDay(st.todayKey(), k),
   add: n => { st.addSim(n); commit(true); },
   reset: () => { st.reset(); commit(false); },
   show: s => { if (s.at) { focusOn(s.at); burst(s.at); } snd.chime(); },
@@ -124,7 +127,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 /* ayarlarda sürüm numarasını göster (sw.js ile aynı tutulur) */
-$('ver').textContent = 'v2';
+$('ver').textContent = 'v3';
 
 /* başlat */
 function start(data) {

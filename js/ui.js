@@ -3,6 +3,8 @@ import { VAKIT, S, total, today, currentDay, markHadisRead, save } from './state
 import { STAGES, nextUp, bonusCount } from './stages.js';
 import { HADIS } from './hadis.js';
 import * as snd from './sound.js';
+import { streak } from './state.js';
+import { drawCalendar } from './calendar.js';
 
 const $ = id => document.getElementById(id);
 let h = {};
@@ -53,6 +55,10 @@ export function render() {
   $('sub').textContent = `${currentDay()}. gün · ${tot} nur`;
   $('hadisBtn').classList.toggle('new', S.readHadis !== currentDay());
   $('soundBtn').setAttribute('aria-pressed', String(S.sound));
+  const sk = streak();
+  $('streakT').textContent = sk ? `${sk} gün seri` : 'Takvim';
+  $('calBtn').classList.toggle('off', !sk);
+  drawCalendar();
   const { next, prev } = nextUp(tot);
   $('nextName').textContent = 'Sıradaki sürpriz';
   $('nextLeft').textContent = (next.n - tot) + ' nur kaldı';
