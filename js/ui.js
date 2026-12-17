@@ -1,6 +1,6 @@
 // Ekrandaki düğmeler, ilerleme çubuğu, bildirim kartı ve koleksiyon.
 import { VAKIT, S, total, today, currentDay, markHadisRead, save } from './state.js';
-import { STAGES, nextUp, bonusCount } from './stages.js';
+import { WORLDS, events, nextUp, bonusCounts, worldStages, transitDone, getW2 } from './worlds.js';
 import { HADIS } from './hadis.js';
 import * as snd from './sound.js';
 import { streak } from './state.js';
@@ -25,8 +25,9 @@ export function initUI(handlers) {
   $('collClose').onclick = closeColl;
   $('coll').addEventListener('click', e => {
     if (e.target.id === 'coll') return closeColl();
-    const b = e.target.closest('.item[data-i]'); if (!b) return;
-    closeColl(); h.show(STAGES[+b.dataset.i]);
+    const b = e.target.closest('.item[data-id]'); if (!b) return;
+    const s = events(total()).find(x => x.id === b.dataset.id); if (!s) return;
+    closeColl(); h.show(s);
   });
   $('soundBtn').onclick = () => h.sound();
   $('setBtn').onclick = () => { $('settings').hidden = false; $('setClose').focus(); };
@@ -67,22 +68,26 @@ export function render() {
   document.querySelectorAll('.v').forEach((b, k) => b.setAttribute('aria-pressed', String(!!d[k])));
   const c = d.filter(Boolean).length;
   $('today').textContent = c === 5 ? 'Bugün 5 vakit tamam, maşallah!' : `Bugün ${c}/5 vakit`;
-  $('collN').textContent = STAGES.filter(s => s.n <= tot).length + bonusCount(tot);
+  $('collN').textContent = events(tot).length;
 }
 
 let toastT;
-export function toast(s) {
-  $('tName').textContent = s.name; $('tMsg').textContent = s.msg;
+export function toast(s, tag = 'Yeni açıldı') {
+  $('tTag').textContent = tag; $('tName').textContent = s.name; $('tMsg').textContent = s.msg;
   $('toast').classList.add('on'); clearTimeout(toastT);
   toastT = setTimeout(() => $('toast').classList.remove('on'), 4200);
 }
 
 function openColl() {
-  const tot = total(), b = bonusCount(tot);
-  $('grid').innerHTML = STAGES.map((s, i) => s.n <= tot
-    ? `<button class="item" data-i="${i}"><strong>${s.name}</strong><span>${s.msg}</span></button>`
-    : `<div class="item lock"><strong>Sürpriz</strong><span>${s.n} nurda açılır</span></div>`).join('');
-  $('bonusLine').textContent = b ? `Bir de ${b} küçük sürpriz gezegene serpiştirildi.` : 'Hepsi açılınca her 3 günde bir küçük sürprizler gelmeye devam edecek.';
+  const tot = total(), b = bonusCounts(tot), started = tot >= getW2();
+  const card = s => s.n <= tot
+    ? `<button class="item" data-id="${s.id}"><strong>${s.name}</strong><span>${s.msg}</span></button>`
+    : `<div class="item lock"><strong>Sürpriz</strong><span>${s.n} nurda açılır</span></div>`;
+  const line = n => `<p class="wl">${n ? `Bir de ${n} küçük sürpriz gezegene serpiştirildi.` : 'Hepsi açılınca arada küçük sürprizler gelmeye devam edecek.'}</p>`;
+  // Yeni gezegen önce gelsin; eskisi altta hatıra olarak dursun
+  const sec = i => `<h3 class="wh">${WORLDS[i].name}</h3>` + worldStages(i).map(card).join('') + (i === 0 ? transitDone(tot).map(card).join('') : '') + line(b[i]);
+  $('grid').innerHTML = started ? sec(1) + sec(0) : sec(0);
+  $('bonusLine').textContent = started ? 'Gökteki küçük gezegene dokunarak eski gezegenini ziyaret edebilirsin.' : '';
   $('coll').hidden = false; $('collClose').focus();
 }
 function closeColl() { $('coll').hidden = true; }

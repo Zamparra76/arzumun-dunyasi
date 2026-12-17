@@ -69,6 +69,13 @@ export function unlocked() {
   [0, 2, 3, 5, 7].forEach((n, i) => bell(P[n], t + i * .09, .9, .16));
   [9, 8, 9].forEach((n, i) => bell(P[n], t + .5 + i * .07, .4, .05, 'sine'));
 }
+// Yeni gezegene geçildi: uzun, yükselen ve parıldayan bir melodi
+export function newWorld() {
+  if (!ready()) return; const t = ctx.currentTime + .1;
+  [0, 2, 3, 5, 3, 5, 7, 9].forEach((n, i) => bell(P[n], t + i * .14, 1.2, .14));
+  [0, 3, 5].forEach(n => bell(P[n] / 2, t + 1.2, 2.6, .1, 'sine'));
+  [9, 8, 9, 8, 9].forEach((n, i) => bell(P[n], t + 1.3 + i * .08, .5, .04, 'sine'));
+}
 // Hadis kartı açıldı: tek, derin ve uzun bir çan
 export function hadis() { if (!ready()) return; const t = ctx.currentTime; bell(392, t, 2.2, .16, 'sine'); bell(587.33, t + .02, 1.6, .07, 'sine'); }
 // Koleksiyondan bir şey gösterildi

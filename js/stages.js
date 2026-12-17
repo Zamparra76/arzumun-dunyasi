@@ -3,17 +3,17 @@
 //   terrain: yüzeyde ne değişsin · build(g, r): g'ye modelleri koy (r: tohumlu rastgele)
 //   scene: true ise gezegenle birlikte dönmez (ay, gökkuşağı)
 import { T, D2R, LL, rng, clock } from './util.js';
-import { C, mount, WATER } from './planet.js';
+import { C, mount, WATER } from './terrain1.js';
 import { put, pop, near, walker } from './place.js';
 import * as m from './models.js';
 
-function flutter(g, r, home, color, i) {
+export function flutter(g, r, home, color, i) {
   const o = put(g, m.butterfly(color), home, { s: 1.7, delay: i * .1 });
   const w = walker(o, home, { rad: .05, speed: 1.4 * (i % 2 ? 1 : -1), pause: false, lift: .07 + (i % 3) * .01, phase: i });
   const [L, R] = o.userData.w;
   g.userData.ticks.push((t, dt) => { w(t, dt); L.rotation.z = Math.sin(t * 16 + i) * .9; R.rotation.z = -L.rotation.z; });
 }
-function roam(g, model, home, s, opts) { const o = put(g, model, home, { s }); g.userData.ticks.push(walker(o, home, opts)); }
+export function roam(g, model, home, s, opts) { const o = put(g, model, home, { s }); g.userData.ticks.push(walker(o, home, opts)); }
 
 const STAGE_LIST = [
   { n: 1, name: 'İlk filiz', msg: 'Toprakta minicik bir filiz belirdi.', at: LL(26, 10),
@@ -31,7 +31,7 @@ const STAGE_LIST = [
     build(g, r) { for (let i = 0; i < 18; i++) put(g, m.flower(m.FLOWERS[i % 5]), near(C.oasis, 24, r, 9), { yaw: r() * 6.3, s: 1.5 + r() * .5, delay: i * .04 }); } },
   { n: 18, name: 'Tavşan', msg: 'Sevimli bir tavşan gezegene taşındı.', at: LL(34, 20),
     build(g) { roam(g, m.rabbit(), LL(34, 20), 1.7, { rad: .08, speed: .9, hop: 8 }); } },
-  { n: 24, name: 'Meyve ağacı', msg: 'Filizin büyüdü, meyveli bir ağaç oldu.', at: LL(26, 10), replaces: 0,
+  { n: 24, name: 'Meyve ağacı', msg: 'Filizin büyüdü, meyveli bir ağaç oldu.', at: LL(26, 10), replaces: 's0',
     build(g) { put(g, m.tree(), LL(26, 10), { yaw: .5, s: 1.6 }); } },
   { n: 30, name: 'Kelebekler', msg: 'Çiçeklerin etrafında kelebekler uçuşuyor.', at: LL(28, -16),
     build(g, r) { ['#ff9ec7', '#ffd166', '#a5d8ff', '#c9a7ff'].forEach((c, i) => flutter(g, r, near(C.oasis, 20, r, 8), c, i)); } },
@@ -80,8 +80,9 @@ const STAGE_LIST = [
 export const STAGES = STAGE_LIST.map((s, i) => ({ ...s, id: 's' + i }));
 
 /* ---------- Sonsuz küçük sürprizler ----------
-   Elle hazırlanan aşamalar bittikten sonra da her BONUS_EVERY nurda bir,
-   aşağıdaki havuzdan bir sürpriz gezegenin boş bir yerine eklenir. Hiç tükenmez. */
+   Elle hazırlanan aşamalar bittikten sonra her BONUS_EVERY nurda bir,
+   aşağıdaki havuzdan bir sürpriz gezegenin boş bir yerine eklenir.
+   (Yeni gezegene geçiş yaklaşınca durur; bkz. worlds.js) */
 export const BONUS_START = 200, BONUS_EVERY = 15;
 
 const POOL = [
@@ -116,19 +117,4 @@ function landDir(r) {
 export function bonus(k) {
   const r = rng(k * 7919 + 17), kind = POOL[r() * POOL.length | 0], d = landDir(r);
   return { id: 'b' + k, n: BONUS_START + k * BONUS_EVERY, name: kind.name, msg: kind.msg, at: d, bonus: true, build: (g, rr) => kind.build(g, rr, d) };
-}
-export const bonusCount = tot => tot < BONUS_START + BONUS_EVERY ? 0 : Math.floor((tot - BONUS_START) / BONUS_EVERY);
-
-// tot nura kadar açılmış her şey (sıralı)
-export function unlockedAt(tot) {
-  const list = STAGES.filter(s => tot >= s.n);
-  for (let k = 1; k <= bonusCount(tot); k++) list.push(bonus(k));
-  return list.sort((a, b) => a.n - b.n);
-}
-// Sıradaki hedef ve ilerleme çubuğu için bir önceki eşik
-export function nextUp(tot) {
-  const h = STAGES.find(s => s.n > tot), b = bonus(bonusCount(tot) + 1);
-  const next = h && h.n <= b.n ? h : b;
-  const prev = Math.max(0, ...STAGES.filter(s => s.n <= tot).map(s => s.n), bonusCount(tot) ? BONUS_START + bonusCount(tot) * BONUS_EVERY : 0);
-  return { next, prev };
 }
