@@ -41,10 +41,16 @@ export function initUI(handlers) {
 
 /* günün hadisi: 40 günlük döngü, gün ilerledikçe sıradaki kart.
    Kiraz Gezegeni'ne geçilen günden itibaren ikinci seri (HADIS2) başlar. */
-function openHadis() {
+function todayCard() {
   const day = currentDay(), second = S.h2 && total() >= getW2(), set = second ? HADIS2 : HADIS;
-  const i = second ? Math.max(0, day - S.h2) % set.length : (day - 1) % set.length, h = set[i];
+  const i = second ? Math.max(0, day - S.h2) % set.length : (day - 1) % set.length;
+  return { day, set, i, h: set[i] };
+}
+const cardTitle = h => h.k === 'ayet' ? 'Günün ayeti' : 'Günün hadisi';
+function openHadis() {
+  const { day, set, i, h } = todayCard();
   $('hDay').textContent = `${day}. gün · ${i + 1}/${set.length}`;
+  $('hH').textContent = cardTitle(h);
   $('hText').textContent = h.t;
   $('hSrc').textContent = h.s;
   markHadisRead(day); save(); render();
@@ -57,6 +63,7 @@ export function render() {
   const tot = total();
   $('sub').textContent = `${currentDay()}. gün · ${tot} nur`;
   $('hadisBtn').classList.toggle('new', S.readHadis !== currentDay());
+  $('hadisBtn').textContent = cardTitle(todayCard().h);
   $('soundBtn').setAttribute('aria-pressed', String(S.sound));
   const sk = streak();
   $('streakT').textContent = sk ? `${sk} gün seri` : 'Takvim';

@@ -187,7 +187,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 /* ayarlarda sürüm numarasını göster (sw.js ile aynı tutulur) */
-$('ver').textContent = 'v6';
+$('ver').textContent = 'v7';
 
 /* başlat */
 function start(data) {
