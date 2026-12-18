@@ -1,55 +1,55 @@
-// 40 günlük hadis kartları. Sıra: niyet ve teşvikle başlar, abdest, namazın kılınışı,
-// vakitler ve sünnetler, namazdan sonrası, yakınlık; 40. gün "namaz nurdur" ile biter.
-// Metinler anlamı korunarak sadeleştirilmiştir. Kaynak olarak sadece eser adı verildi,
-// çünkü numaralandırma neşirden neşire değişiyor.
-export const HADIS = [
-  { t: 'Ameller ancak niyetlere göredir. Herkese niyet ettiği şey vardır.', s: 'Buhârî, Müslim' },
-  { t: 'Allah katında amellerin en sevimlisi, az da olsa devamlı yapılanıdır.', s: 'Buhârî, Müslim' },
-  { t: 'Kolaylaştırın, zorlaştırmayın. Müjdeleyin, nefret ettirmeyin.', s: 'Buhârî, Müslim' },
-  { t: 'Allah buyurur: Kulum bana bir karış yaklaşırsa ben ona bir arşın yaklaşırım. Bana yürüyerek gelene ben koşarak gelirim.', s: 'Buhârî, Müslim (kudsî hadis)' },
-  { t: 'Allah buyurur: Rahmetim gazabımı geçmiştir.', s: 'Buhârî, Müslim (kudsî hadis)' },
-  { t: 'Bir iyiliğe niyet edip onu yapamayan kimseye bile, Allah tam bir iyilik sevabı yazar.', s: 'Buhârî, Müslim' },
-  { t: 'İslâm beş esas üzerine kurulmuştur: Kelime-i şehâdet, namaz, zekât, hac ve Ramazan orucu.', s: 'Buhârî, Müslim' },
-  { t: 'Temizlik imanın yarısıdır.', s: 'Müslim' },
-  { t: 'Güzelce abdest alan kimsenin günahları bedeninden çıkar; hatta tırnaklarının altından bile.', s: 'Müslim' },
-  { t: 'Ümmetim kıyamet günü, abdest izlerinden dolayı yüzleri, elleri ve ayakları parlayarak çağrılacak.', s: 'Buhârî, Müslim' },
-  { t: 'Namazın anahtarı temizliktir.', s: 'Ebû Dâvûd, Tirmizî' },
-  { t: 'Ezanı işittiğinizde müezzinin söylediklerini siz de tekrarlayın.', s: 'Buhârî, Müslim' },
-  { t: 'Beni nasıl namaz kılarken gördünüzse, siz de öyle kılın.', s: 'Buhârî' },
-  { t: 'Fâtiha\'yı okumayanın namazı olmaz.', s: 'Buhârî, Müslim' },
-  { t: 'Allah buyurur: Fâtiha\'yı kulumla aramda ikiye böldüm. Kulum ne isterse ona verilecektir.', s: 'Müslim (kudsî hadis)' },
-  { t: 'Namaz kılan kişi, namazında Rabbiyle baş başa konuşmaktadır.', s: 'Buhârî' },
-  { t: 'Rükûda Rabbinizi yüceltin; secdede ise duaya gayret edin, duanızın kabulü umulur.', s: 'Müslim' },
-  { t: 'Kulun Rabbine en yakın olduğu an, secdede olduğu andır. Secdede duayı çoğaltın.', s: 'Müslim' },
-  { t: 'Yedi aza üzerine secde etmekle emrolundum: Alın, iki el, iki diz ve iki ayağın uçları.', s: 'Buhârî, Müslim' },
-  { t: 'İhsan, Allah\'ı görüyormuş gibi ibadet etmendir. Sen O\'nu görmesen de O seni görür.', s: 'Buhârî, Müslim' },
-  { t: 'Allah\'a en sevimli amel, vaktinde kılınan namazdır.', s: 'Buhârî, Müslim' },
-  { t: 'Kapınızın önünden bir nehir aksa ve her gün beş kez yıkansanız üzerinizde kir kalır mı? Beş vakit namaz işte böyledir; Allah onlarla hataları siler.', s: 'Buhârî, Müslim' },
-  { t: 'Büyük günahlardan kaçınıldıkça, beş vakit namaz aralarında işlenen hatalara kefarettir.', s: 'Müslim' },
-  { t: 'Sabah namazını kılan kimse Allah\'ın koruması altındadır.', s: 'Müslim' },
-  { t: 'Sabah namazının iki rekat sünneti, dünyadan ve dünyadaki her şeyden daha hayırlıdır.', s: 'Müslim' },
-  { t: 'İki serin vakit namazını, sabah ile ikindiyi kılan kimse cennete girer.', s: 'Buhârî, Müslim' },
-  { t: 'Güneş doğmadan ve batmadan önce namaz kılan kimse cehenneme girmeyecektir.', s: 'Müslim' },
-  { t: 'Yatsıyı cemaatle kılan gecenin yarısını, sabahı da cemaatle kılan gecenin tamamını ibadetle geçirmiş gibidir.', s: 'Müslim' },
-  { t: 'Gün ve gecede on iki rekat sünnet namazı kılan kimseye cennette bir ev yapılır.', s: 'Müslim' },
-  { t: 'Her namazdan sonra otuz üç kez sübhânallah, otuz üç kez elhamdülillah, otuz üç kez Allâhu ekber diyen kimsenin hataları bağışlanır.', s: 'Müslim' },
-  { t: 'Her namazın ardından şöyle dua etmeyi bırakma: Allah\'ım, seni anmak, sana şükretmek ve sana güzelce ibadet etmek için bana yardım et.', s: 'Ebû Dâvûd, Nesâî' },
-  { t: 'Kişi namaz kıldığı yerde oturduğu sürece melekler ona: "Allah\'ım onu bağışla, ona merhamet et" diye dua eder.', s: 'Buhârî, Müslim' },
-  { t: 'Bir namazı unutan ya da uyuyakalan, hatırlayınca onu kılsın. Onun telafisi budur.', s: 'Buhârî, Müslim' },
-  { t: 'Ayakta kıl; gücün yetmezse oturarak, ona da gücün yetmezse yan yatarak kıl.', s: 'Buhârî' },
-  { t: 'Gözümün nuru namazda kılındı.', s: 'Nesâî' },
-  { t: 'Ey Bilal, kalk da bizi namazla rahatlat.', s: 'Ebû Dâvûd' },
-  { t: 'Allah sizin görünüşünüze ve mallarınıza bakmaz; kalplerinize ve amellerinize bakar.', s: 'Müslim' },
-  { t: 'Rabbimiz her gece, gecenin son üçte biri kalınca buyurur: Bana dua eden yok mu, ona karşılık vereyim. Benden isteyen yok mu, ona vereyim.', s: 'Buhârî, Müslim' },
-  { t: 'Cuma gününde bir an vardır ki, o ana denk gelip namazda Allah\'tan hayır isteyen müslümana mutlaka istediği verilir.', s: 'Buhârî, Müslim' },
-  { t: 'Temizlik imanın yarısıdır. Namaz nurdur, sadaka burhandır, sabır ise aydınlıktır.', s: 'Müslim' },
-];
-
-// Kiraz Gezegeni'nin 40 günü: ikinci seri. İlk gün bir hadisle açılır, sonraki 39 gün
-// Kur'an'dan kısa ayet parçalarıdır. Anlamlar Diyanet'in Kur'an sitesindeki mealle
-// (kuran.diyanet.gov.tr) karşılaştırılıp sadeleştirildi; kaynak "Sure sure no/ayet no".
+// Günün sözü kartları. Ayetlerin anlamları Diyanet'in Kur'an sitesindeki mealle
+// (kuran.diyanet.gov.tr) tek tek karşılaştırılıp sadeleştirildi; kaynak "Sure sure no/ayet no".
+// Uygulamanın tatlı havasına uymayan (savaş, ceza, korkutma) ayet ve bağlamlar seçilmedi.
 // k: 'ayet' olanlarda kartın başlığı "Günün ayeti" olur.
 const A = (t, s) => ({ t, s, k: 'ayet' });
+
+// Yeşil Gezegen'in 40 günü. Sıra: niyet, temizlik, vakitler, namazın kılınışı,
+// gece ibadeti, zikir, dua; 28. gün İnşirâh Sûresi'nin tamamı; 40. gün "Nurumuzu tamamla".
+export const HADIS = [
+  A('Hamd, âlemlerin Rabbi, Rahmân ve Rahîm, din gününün sahibi Allah\'a mahsustur. Yalnız sana kulluk eder, yalnız senden yardım dileriz.', 'Fâtiha 1/2-5'),
+  A('De ki: Şüphesiz namazım, ibadetlerim, hayatım ve ölümüm, âlemlerin Rabbi olan Allah içindir.', 'En\'âm 6/162'),
+  A('Allah sizin için kolaylık ister, zorluk istemez.', 'Bakara 2/185'),
+  A('Allah size güçlük çıkarmak istemez; sizi tertemiz kılmak ve nimetini tamamlamak ister ki şükredesiniz.', 'Mâide 5/6'),
+  A('Ey Âdemoğulları! Her secde edişinizde güzel elbiselerinizi giyin.', 'A\'râf 7/31'),
+  A('Doğu da batı da Allah\'ındır. Nereye dönerseniz Allah\'ın yüzü oradadır.', 'Bakara 2/115'),
+  A('Yavrucuğum! Namazı kıl, iyiliği öğütle, kötülükten uzak tutmaya çalış ve başına gelene sabret.', 'Lokmân 31/17'),
+  A('Güneşin tepeden kaymasından gecenin karanlığına kadar namazı kıl; sabah namazını da. Çünkü sabah namazı şahitlidir.', 'İsrâ 17/78'),
+  A('Akşama girerken ve sabaha çıkarken Allah\'ı tesbih edin. Göklerde ve yerde hamd O\'na mahsustur; ikindi vakti ve öğleye girerken de.', 'Rûm 30/17-18'),
+  A('Güneş doğmadan ve batmadan önce Rabbini hamd ile tesbih et; gecenin saatlerinde ve gündüzün uçlarında da tesbih et ki hoşnut olasın.', 'Tâhâ 20/130'),
+  A('Yaratan Rabbinin adıyla oku!', 'Alak 96/1'),
+  A('Kur\'an\'ı tane tane, ağır ağır oku.', 'Müzzemmil 73/4'),
+  A('Namazında sesini çok yükseltme, çok da kısma; ikisinin arasında bir yol tut.', 'İsrâ 17/110'),
+  A('Ey iman edenler! Rükû edin, secde edin, Rabbinize ibadet edin ve hayır işleyin ki kurtuluşa eresiniz.', 'Hac 22/77'),
+  A('Göklerin ve yerin yaratılışında, gece ile gündüzün birbiri ardınca gelişinde akıl sahipleri için ayetler vardır. Onlar ayakta, otururken ve yanları üzerine yatarken Allah\'ı anarlar.', 'Âl-i İmrân 3/190-191'),
+  A('Onlar gecelerini Rablerine secde ederek ve kıyamda durarak geçirirler.', 'Furkân 25/64'),
+  A('Rablerine korku ve umutla yalvarmak için yataklarından kalkarlar.', 'Secde 32/16'),
+  A('Geceleri az uyurlar, seher vakitlerinde de bağışlanma dilerlerdi.', 'Zâriyât 51/17-18'),
+  A('Allah; O\'ndan başka ilah yoktur. Diridir, her şeyi ayakta tutandır. O\'nu ne uyuklama tutar ne de uyku.', 'Bakara 2/255'),
+  A('De ki: O Allah birdir. Allah her şeyden müstağnidir, her şey O\'na muhtaçtır. Doğurmamış ve doğmamıştır. Hiçbir şey O\'na denk değildir.', 'İhlâs 112/1-4'),
+  A('Şüphesiz biz sana Kevser\'i verdik. Öyleyse Rabbin için namaz kıl.', 'Kevser 108/1-2'),
+  A('Namaz kılanlar ise öyle değildir; onlar namazlarını sürekli kılarlar.', 'Meâric 70/22-23'),
+  A('Namazı kılın, zekâtı verin. Kendiniz için önceden ne iyilik gönderirseniz, Allah katında onu bulursunuz.', 'Bakara 2/110'),
+  A('Ey iman edenler! Cuma günü namaza çağrıldığınızda Allah\'ı anmaya koşun, alışverişi bırakın.', 'Cuma 62/9'),
+  A('Ey iman edenler! Allah\'ı çokça anın ve O\'nu sabah akşam tesbih edin.', 'Ahzâb 33/41-42'),
+  A('Allah ve melekleri Peygamber\'e salât ederler. Ey iman edenler! Siz de ona salât ve selam getirin.', 'Ahzâb 33/56'),
+  A('Rabbinize yalvararak ve gizlice dua edin.', 'A\'râf 7/55'),
+  A('Biz senin göğsünü açıp genişletmedik mi? Belini büken yükü üzerinden kaldırmadık mı? Şanını yüceltmedik mi? Şüphesiz zorlukla beraber bir kolaylık vardır. Gerçekten, zorlukla beraber bir kolaylık vardır. Bir işi bitirince başkasına koyul ve yalnız Rabbine yönel.', 'İnşirâh Sûresi 94/1-8'),
+  A('Rabbim! Göğsümü aç, işimi kolaylaştır, dilimdeki düğümü çöz ki sözümü anlasınlar.', 'Tâhâ 20/25-28'),
+  A('Rabbin seni bırakmadı, sana darılmadı da. Pek yakında Rabbin sana verecek ve sen hoşnut olacaksın.', 'Duhâ 93/3-5'),
+  A('Nerede olursanız olun, O sizinle beraberdir.', 'Hadîd 57/4'),
+  A('İman edip güzel işler yapanlar için Rahmân, gönüllerde bir sevgi var edecektir.', 'Meryem 19/96'),
+  A('Bilin ki Allah\'ın dostlarına korku yoktur; onlar üzülmeyecekler de.', 'Yûnus 10/62'),
+  A('Ben derdimi ve hüznümü yalnız Allah\'a açıyorum.', 'Yûsuf 12/86'),
+  A('Rabbimiz! Bizi doğru yola ilettikten sonra kalplerimizi kaydırma; bize katından rahmet bağışla.', 'Âl-i İmrân 3/8'),
+  A('Rabbim! Beni ve soyumdan gelecekleri namazı devamlı kılanlardan eyle. Rabbimiz, duamı kabul et.', 'İbrâhîm 14/40'),
+  A('Rabbimiz! Hesap gününde beni, anne babamı ve bütün müminleri bağışla.', 'İbrâhîm 14/41'),
+  A('Erkek ya da kadın, kim mümin olarak güzel işler yaparsa, ona mutlaka güzel bir hayat yaşatırız.', 'Nahl 16/97'),
+  A('O gün mümin erkeklerin ve mümin kadınların nurlarının önlerinde ve sağlarında koştuğunu görürsün.', 'Hadîd 57/12'),
+  A('Rabbimiz! Nurumuzu tamamla ve bizi bağışla. Şüphesiz sen her şeye gücü yetensin.', 'Tahrîm 66/8'),
+];
+
+// Kiraz Gezegeni'nin 40 günü: ilk gün bir hadis ("Allah güzeldir"), sonraki 39 gün ayet.
 export const HADIS2 = [
   { t: 'Allah güzeldir, güzelliği sever.', s: 'Müslim' },
   A('Şüphesiz zorlukla beraber bir kolaylık vardır.', 'İnşirâh 94/5-6'),
@@ -76,7 +76,7 @@ export const HADIS2 = [
   A('Allah sabredenleri sever.', 'Âl-i İmrân 3/146'),
   A('Yaptığınızı güzel yapın; Allah güzel yapanları sever.', 'Bakara 2/195'),
   A('Kullarıma söyle, sözün en güzelini söylesinler.', 'İsrâ 17/53'),
-  A('İyilikle kötülük bir olmaz. Kötülüğü en güzel şekilde karşıla; o zaman aranızda düşmanlık olan kişi bile candan bir dost olur.', 'Fussilet 41/34'),
+  A('Rahmân\'ın kulları yeryüzünde alçakgönüllülükle yürürler; kaba kimseler onlara laf atınca "Selam" derler.', 'Furkân 25/63'),
   A('Onlar öfkelerini yutar ve insanları affederler. Allah iyilik yapanları sever.', 'Âl-i İmrân 3/134'),
   A('Affetsinler, hoş görsünler. Allah\'ın sizi bağışlamasını istemez misiniz?', 'Nûr 24/22'),
   A('Anne babana iyi davran ve şöyle dua et: Rabbim, onlar beni küçükken nasıl yetiştirdilerse, sen de onlara öyle merhamet et.', 'İsrâ 17/23-24'),
@@ -88,7 +88,7 @@ export const HADIS2 = [
   A('Kim zerre kadar iyilik yaparsa, onu görür.', 'Zilzâl 99/7'),
   A('Kim Allah\'a dayanıp güvenirse, Allah ona yeter.', 'Talâk 65/3'),
   A('De ki: Rabbim, ilmimi artır.', 'Tâhâ 20/114'),
-  A('Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.', 'Bakara 2/201'),
+  A('Rabbimiz! Bize katından bir rahmet ver ve işimizde bize doğruyu kolaylaştır.', 'Kehf 18/10'),
   A('Allah, göklerin ve yerin nurudur.', 'Nûr 24/35'),
   A('Ey huzura kavuşmuş gönül! Sen O\'ndan razı, O da senden razı olarak Rabbine dön. Kullarımın arasına katıl ve cennetime gir.', 'Fecr 89/27-30'),
 ];

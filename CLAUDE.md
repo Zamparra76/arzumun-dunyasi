@@ -27,7 +27,7 @@ Sonra http://127.0.0.1:8080/#deneme (deneme araçları Ayarlar içinde görünü
 - "Sıradaki" ne açılacağı gösterilmez; her şey sürprizdir.
 - Seri = 5/5 kılınan art arda günler; bugün bitmediyse seri dünden sayılır. Takvimden geçmiş günler düzenlenebilir.
 - Sesler `js/sound.js` içinde Web Audio ile üretilir; ses dosyası ve müzik kullanılmaz.
-- Hadisler `js/hadis.js` içinde, anlamı korunarak sadeleştirilmiş; kaynak olarak sadece eser adı yazılır. `HADIS` 1. gezegen, `HADIS2` Kiraz Gezegeni serisi (ilk gün bir hadis, sonra 39 ayet parçası; `k: 'ayet'` olanlarda başlık "Günün ayeti"; ayet anlamları kuran.diyanet.gov.tr mealiyle karşılaştırıldı, birebir kopyalanmadı); ikincisi Kiraz Gezegeni'ne geçilen günden (`S.h2`) itibaren sayılır. Yeni gezegen gelirse yeni bir 40'lık seri eklenir, öncekilerle tekrar etmemeli.
+- Günün sözü kartları `js/hadis.js` içinde. `HADIS` (Yeşil Gezegen) 40 ayet, 28. günü İnşirâh Sûresi'nin tamamı (Arzum bu sureyi çok seviyor); `HADIS2` (Kiraz Gezegeni, `S.h2` gününden sayılır) ilk gün "Allah güzeldir, güzelliği sever" hadisi, sonra 39 ayet. Ayetler kuran.diyanet.gov.tr mealiyle tek tek karşılaştırılıp sadeleştirildi; kaynak "Sure no/ayet no". Savaş, ceza, korkutma içeren ayet ve bağlamlar seçilmez (uygulamanın havası). `k: 'ayet'` olanlarda başlık "Günün ayeti". Yeni gezegen gelirse yeni bir 40'lık seri eklenir, öncekilerle tekrar etmemeli.
 
 ## Plan
 
